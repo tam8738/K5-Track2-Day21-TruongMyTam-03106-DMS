@@ -17,6 +17,18 @@ Windows PowerShell, Python 3.14.7, FFmpeg 9.1, CVAT cục bộ 2.81.0, `dms_lab`
 
 Đang thu thập các ZIP còn thiếu và chờ phân xử để tính đồng thuận, chốt QC và đóng gói bài nộp.
 
+### Kết quả kiểm nhóm g01
+
+| Hạng mục | Kết quả |
+|---|---|
+| Lượt before | 6/6 ZIP. Đủ 1.440 frame, 12 ảnh và 600 điểm. Có 2 lỗi group, 5 cờ review và 0 blocker. |
+| Lượt after | 5/6 ZIP. Đủ 1.440 frame và 8 ảnh. Hai lỗi group c1 đã hết. Đang thiếu landmark c2 after. |
+| Overlap | Đủ 2 ZIP. Đã đo đồng thuận trên 480 frame và 150 điểm của c1. Chờ phân xử bất đồng. |
+| Hồ sơ QC | Phiếu mới điền 12/54 dòng. Tóm tắt tạm là Hold và chưa có số mẫu đã review. |
+| Kiểm tra lại | `python -X utf8 -m pytest -q` đạt 84 test, bỏ qua 1 test live. Diễn tập offline đạt. |
+
+Bộ gom nháp có 13 ZIP. Đã kiểm tra khả năng chạy lại với manifest gốc và metadata đã làm sạch. [Checklist nhóm](CHECKLIST_XUAT_ZIP_G01.md)
+
 ## Kiểm lại sau khi sửa xác thực và rubric ngày 06/12/2026
 
 | Phần kiểm | Kết quả |
