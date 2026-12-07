@@ -29,6 +29,8 @@ Windows PowerShell, Python 3.14.7, FFmpeg 9.1, CVAT cục bộ 2.81.0, `dms_lab`
 
 Bộ gom nháp có 13 ZIP. Đã kiểm tra khả năng chạy lại với manifest gốc và metadata đã làm sạch. [Checklist nhóm](CHECKLIST_XUAT_ZIP_G01.md)
 
+ZIP landmark c2 mới đúng task và có đủ bốn ảnh. Tệp trùng với bản đã kiểm trước đó và đang chờ xác nhận review. Lượt kiểm lại đạt 84 test, bỏ qua 1 test live. Diễn tập offline đạt. [Ghi chú bàn giao review](REVIEW_G01.md)
+
 ## Kiểm lại sau khi sửa xác thực và rubric ngày 06/12/2026
 
 | Phần kiểm | Kết quả |

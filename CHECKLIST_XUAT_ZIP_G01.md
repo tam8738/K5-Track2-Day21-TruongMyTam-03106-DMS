@@ -35,6 +35,8 @@ Các file làm việc nằm ở `exports/overlap/`.
 
 ZIP `day21-g01-landmark-g01-c2 (1).zip` đúng task và đủ 4 ảnh, 200 điểm. Metadata ghi bản này xuất lúc 20:07, sớm hơn bản before lúc 20:49 ngày 07/12/2026 giờ Việt Nam. Nhãn của cả bốn ảnh trùng trước đó. Bản này chưa được xếp vào after.
 
+ZIP mới tên `day21-g01-landmark-g01-c2_after.zip` trùng từng byte với bản `(1)`. Nhóm cần xác nhận bản ảnh sau review trước khi xếp vào after.
+
 1. Ánh lưu nhãn trên task `day21-g01-landmark-g01-c2`.
 2. Từ trang task, chọn **Actions → Export task dataset → CVAT for images 1.1**. Tắt **Save images** nếu có tùy chọn.
 3. Đặt tên file gửi là `day21-g01-landmark-g01-c2_after.zip` để phân biệt với các file đang có. Khi gom bài, đặt bản sao đã kiểm tra theo tên task tại `exports/after/day21-g01-landmark-g01-c2.zip`.
@@ -75,3 +77,5 @@ Lượt kiểm kê đầu đã mở **29 ZIP trong workspace** và **8 ZIP con**
 - [ ] Ánh · Phân xử c1-r2 cùng nhóm, ghi ít nhất 3 cờ khác nhau đã xem kèm bằng chứng và quyết định vào `qc/review_log.csv`.
 - [ ] Ánh · Hoàn thiện phiếu QC, mẫu số và lỗi xác nhận ở từng tầng, `qc_summary.json` trước/sau và `report.md`.
 - [ ] Tâm · Gom bộ `submission/`, kiểm tra khả năng chạy lại, kiểm nội dung public trước khi commit và xác nhận tag `day21-submission` trỏ đúng commit.
+
+[Ghi chú bàn giao review](REVIEW_G01.md)
