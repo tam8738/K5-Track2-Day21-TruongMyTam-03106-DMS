@@ -6,27 +6,27 @@
   "states": {
     "fields": {
       "eye_left": {
-        "n": 475,
-        "excluded_ref_unknown": 5,
+        "n": 480,
+        "excluded_ref_unknown": 0,
         "unknown_agreement": 0,
-        "agreement": 0.7642105263157895,
-        "macro_f1": 0.35167509516951895,
+        "agreement": 0.75625,
+        "macro_f1": 0.3477903905190262,
         "per_class_f1": {
-          "closed": 0.18018018018018017,
+          "closed": 0.17391304347826086,
           "half": 0.0,
-          "open": 0.8748451053283767
+          "open": 0.8694581280788177
         },
         "per_class_recall": {
-          "closed": 0.19607843137254902,
+          "closed": 0.18181818181818182,
           "half": 0.0,
           "open": 0.9005102040816326
         },
-        "cohen_kappa": 0.11163062536528331,
+        "cohen_kappa": 0.10086455331412103,
         "confusion": {
           "closed->closed": 10,
-          "closed->open": 41,
+          "closed->open": 45,
           "half->closed": 11,
-          "half->open": 21,
+          "half->open": 22,
           "open->closed": 39,
           "open->open": 353
         }
@@ -58,27 +58,27 @@
         }
       },
       "eye": {
-        "n": 471,
-        "excluded_ref_unknown": 9,
+        "n": 472,
+        "excluded_ref_unknown": 8,
         "unknown_agreement": 0,
-        "agreement": 0.7707006369426752,
-        "macro_f1": 0.35537295888083237,
+        "agreement": 0.7690677966101694,
+        "macro_f1": 0.35500844686226185,
         "per_class_f1": {
           "closed": 0.18691588785046728,
           "half": 0.0,
-          "open": 0.8792029887920298
+          "open": 0.8781094527363184
         },
         "per_class_recall": {
           "closed": 0.2127659574468085,
           "half": 0.0,
           "open": 0.9005102040816326
         },
-        "cohen_kappa": 0.12158731803346648,
+        "cohen_kappa": 0.11994526171741325,
         "confusion": {
           "closed->closed": 10,
           "closed->open": 37,
           "half->closed": 11,
-          "half->open": 21,
+          "half->open": 22,
           "open->closed": 39,
           "open->open": 353
         }
@@ -88,29 +88,29 @@
         "excluded_ref_unknown": 0,
         "unknown_agreement": 0,
         "agreement": 0.8375,
-        "macro_f1": 0.3112659698025551,
+        "macro_f1": 0.3109048723897912,
         "per_class_f1": {
-          "closed": 0.9337979094076654,
+          "closed": 0.9327146171693735,
           "talk": 0.0,
           "yawn": 0.0
         },
         "per_class_recall": {
-          "closed": 0.9781021897810219,
+          "closed": 0.9757281553398058,
           "talk": 0.0,
           "yawn": 0.0
         },
-        "cohen_kappa": 0.1601615074024227,
+        "cohen_kappa": 0.15159755268524822,
         "confusion": {
           "closed->closed": 402,
-          "closed->yawn": 9,
+          "closed->yawn": 10,
           "talk->closed": 19,
-          "talk->yawn": 21,
+          "talk->yawn": 20,
           "yawn->closed": 29
         }
       },
       "head": {
-        "n": 472,
-        "excluded_ref_unknown": 8,
+        "n": 480,
+        "excluded_ref_unknown": 0,
         "unknown_agreement": 0,
         "agreement": 1.0,
         "macro_f1": 1.0,
@@ -122,7 +122,7 @@
         },
         "cohen_kappa": null,
         "confusion": {
-          "front->front": 472
+          "front->front": 480
         }
       },
       "gaze": {
@@ -155,22 +155,22 @@
         }
       },
       "eyes_closed_event": {
-        "n": 471,
-        "excluded_ref_unknown": 9,
+        "n": 472,
+        "excluded_ref_unknown": 8,
         "unknown_agreement": 0,
-        "agreement": 0.8428874734607219,
-        "macro_f1": 0.45737327188940097,
+        "agreement": 0.8432203389830508,
+        "macro_f1": 0.45747126436781604,
         "per_class_f1": {
-          "false": 0.9147465437788019,
+          "false": 0.9149425287356321,
           "true": 0.0
         },
         "per_class_recall": {
-          "false": 0.9297423887587822,
+          "false": 0.9299065420560748,
           "true": 0.0
         },
-        "cohen_kappa": -0.08195194635872581,
+        "cohen_kappa": -0.0817641228939549,
         "confusion": {
-          "false->false": 397,
+          "false->false": 398,
           "false->true": 30,
           "true->false": 44
         }

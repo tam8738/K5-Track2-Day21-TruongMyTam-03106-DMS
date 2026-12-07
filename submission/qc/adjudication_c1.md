@@ -1,6 +1,6 @@
 # Phân xử c1 và c1-r2 · g01
 
-Codex đối chiếu 480 frame của video nguồn `g01-c1.mp4` với hai bản gán, rồi chồng nhãn lên cùng ba ảnh nguồn ở frame 24, 143 và 292. SHA-256 video khớp manifest. Kết quả dưới đây dùng cho c1 và ba ảnh chung. Ánh chưa xác nhận lượt phân xử này.
+Codex đối chiếu 480 frame của video nguồn `g01-c1.mp4` với hai bản gán, rồi chồng nhãn lên cùng ba ảnh nguồn ở frame 24, 143 và 292. SHA-256 video khớp manifest. Kết quả dưới đây dùng cho c1 và ba ảnh chung. Ngày 08/12/2026, Codex xác nhận nhãn trên CVAT trùng bản xuất c1 after, kiểm tra lại đủ 480 frame và đối chiếu các giá trị sửa ở 10 frame.
 
 ## Sự kiện
 
@@ -16,7 +16,9 @@ Kiểm thêm hai đoạn dễ nhầm. Hai mắt nhắm 193–195 có 3 frame nê
 
 ## Sửa trạng thái bản chính c1
 
-| Frame | Giá trị nên áp dụng | Căn cứ |
+Đã áp dụng trên CVAT và xuất lại ZIP state c1 after ngày 08/12/2026.
+
+| Frame | Giá trị đã áp dụng | Căn cứ |
 |---|---|---|
 | 110 | `mouth=closed` | Môi đã khép. `mouth=talk` kết thúc ở 109. |
 | 140–147 | `eye_left=closed`, `eye_right=open`, `eye=unknown`, `head=front`, `review_reason=asymmetric`, `can_review=true` | Mắt ở bên trái ảnh nhắm, mắt bên phải mở. Đầu vẫn hướng thẳng. Bản chính còn thiếu nhãn mắt trái ở 140–143 và hướng đầu ở 140–147. |
@@ -38,10 +40,10 @@ Chấm dung sai ±5 px theo từng trục trên **8 điểm được chọn từ
 
 | Mẫu c1 | Lỗi bản chính before | Lỗi bản chính after hiện tại | Lỗi của r2 |
 |---|---:|---:|---:|
-| 480 frame, năm trường state nêu trên | 10 | 10 | 195 |
+| 480 frame, năm trường state nêu trên | 10 | 0 | 195 |
 | 8 điểm landmark được chọn | 0 | 0 | 8 |
 | 4 ứng viên event từ hai bản, bỏ ca chạm biên | 0 | 0 | 4 |
 
-Các số before/after bằng nhau vì các trường state, vị trí điểm và event được chấm giống nhau trong hai bản xuất. Bản after hiện tại cần cập nhật 10 frame theo bảng trên. Giữ `c1-r2` làm bản gán độc lập đã bàn giao.
+Kết quả state after đã tính lại từ bản xuất CVAT mới. Mẫu landmark và ứng viên event có cùng kết quả trước/sau. Giữ `c1-r2` làm bản gán độc lập đã bàn giao.
 
-Chi tiết từng frame, điểm mẫu và event lưu cục bộ trong `work/submission-verify/adjudication/` ở ba tệp `state_decisions.csv`, `landmark_sample.csv` và `event_decisions.csv`. Quyết định QC nhóm vẫn Hold trong khi Ánh xác nhận kết quả và nhóm hoàn tất phạm vi QC. Các ZIP đã xuất chưa được sửa.
+Chi tiết từng frame, điểm mẫu và event lưu cục bộ trong `work/submission-verify/adjudication/` ở ba tệp `state_decisions.csv`, `landmark_sample.csv` và `event_decisions.csv`. Mẫu c1 đã được xác nhận. Quyết định QC nhóm vẫn Hold vì phần kiểm chất lượng nhãn cho cả nhóm còn dang dở. Bộ `submission/` cục bộ đã dùng ZIP state c1 after mới.

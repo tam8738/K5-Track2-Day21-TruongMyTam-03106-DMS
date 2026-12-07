@@ -54,6 +54,26 @@ Gói c2 after tiếp theo có ZIP landmark xuất sau before. Hai cụm lông m�
 
 `python -m pytest -q` đạt 84 test, bỏ qua 1 test. Diễn tập offline đạt, lần chạy `20261207T170036Z-rehearse-offline` (UTC). [Bàn giao phần việc còn lại](REVIEW_G01.md)
 
+## Dry-run sửa 10 frame state c1 ngày 08/12/2026
+
+Bản ZIP thử chạy trên bản sao cục bộ. `normalize` xác nhận đúng 10 frame c1 thay đổi, giữ nguyên dữ liệu khuôn mặt, landmark và bốn khoảng sự kiện. `check` có 0 blocker, 0 lỗi và 3 cờ review. `pytest` đạt 84 test, bỏ qua 1 test. Diễn tập offline đạt, lần chạy `20261207T170419Z-rehearse-offline` (UTC).
+
+## Áp dụng sửa state c1 trên CVAT ngày 08/12/2026
+
+Đọc lại 480 frame trên CVAT 2.81.0, xác minh đúng 10 frame thay đổi và xuất ZIP state c1 chỉ chứa nhãn. Chuẩn hóa lại cả nhóm với 1.440 frame, 12 ảnh và 4 khoảng sự kiện. Check after có 0 blocker, 0 lỗi và 3 cờ review. Mẫu state c1 còn 0/480 lỗi trong 5 trường đã phân xử. `pytest` đạt 84 test, bỏ qua 1 test. Diễn tập offline đạt, lần chạy `20261207T170727Z-rehearse-offline` (UTC).
+
+## Xác nhận mẫu c1 ngày 08/12/2026
+
+Nhãn CVAT c1 trùng bản xuất after. Chuẩn hóa lại cả nhóm có 1.440 frame và 12 ảnh, với 0 blocker, 0 lỗi và 3 cờ review. Kiểm tra lại đúng 10 frame sửa và trạng thái của 3 khoảng sự kiện c1. `pytest` đạt 84 test, bỏ qua 1 test. Diễn tập offline đạt, lần chạy `20261207T170922Z-rehearse-offline` (UTC).
+
+## Kiểm toán bộ QC g01 ngày 08/12/2026
+
+Kiểm đủ 14 ZIP chỉ chứa nhãn và các tệp bắt buộc. Hai lượt tái lập đúng báo cáo 7 cờ trước và 3 cờ sau. Cả 7 mã cờ có đầy đủ quyết định trong nhật ký, gồm 4 `fixed` và 3 `false_positive`. Đối chiếu nguồn xác nhận tám frame outside c2 và phát hiện sai nhãn state, sai đoạn yawn c3. Sau kiểm tra, phiếu QC có 23/54 mục đã điền. Quyết định nhóm vẫn Hold. Số liệu tỷ lệ hiện dùng mẫu c1. `pytest` đạt 84 test, bỏ qua 1 test. Diễn tập offline đạt, lần chạy `20261207T171105Z-rehearse-offline` (UTC).
+
+## Kiểm tra trước khi bàn giao c3 và QC ngày 08/12/2026
+
+`pytest` đạt 84 test, bỏ qua 1 test. Diễn tập offline đạt, lần chạy `20261207T171420Z-rehearse-offline` (UTC). [Bàn giao cho Việt và Ánh](REVIEW_G01.md)
+
 ## Kiểm lại sau khi sửa xác thực và rubric ngày 06/12/2026
 
 | Phần kiểm | Kết quả |

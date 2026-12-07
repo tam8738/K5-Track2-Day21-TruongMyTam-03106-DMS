@@ -29,7 +29,7 @@
       "VISIBILITY_MIN"
     ],
     "guideline_version": "dms-lab-v1.1",
-    "annotation_version": "09fa494fd845,686bcdc1b7db,79c9d0d83bbc,8c832e3fc7ea,c1e2992ac915,ef48cd7b92de",
+    "annotation_version": "09fa494fd845,79c9d0d83bbc,8c832e3fc7ea,c1e2992ac915,dbd305d93106,ef48cd7b92de",
     "by_modality": {
       "synthetic_rgb": 1,
       "n/a": 2

@@ -16,7 +16,7 @@
       "confirmed_errors": 0
     }
   ],
-  "reference_ok": false,
+  "reference_ok": true,
   "coverage_ok": true,
   "review_complete": false
 }

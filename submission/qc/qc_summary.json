@@ -2,7 +2,7 @@
   "before": {
     "decision": "Hold",
     "reasons": [
-      "no adjudicated reference / gold for the sample"
+      "coverage insufficient or review not complete"
     ],
     "rates": {
       "A_state_frames": {
@@ -25,13 +25,13 @@
   "after": {
     "decision": "Hold",
     "reasons": [
-      "no adjudicated reference / gold for the sample"
+      "coverage insufficient or review not complete"
     ],
     "rates": {
       "A_state_frames": {
         "n": 480,
-        "confirmed_errors": 10,
-        "rate": 0.020833333333333332
+        "confirmed_errors": 0,
+        "rate": 0.0
       },
       "A_landmark_points": {
         "n": 8,
