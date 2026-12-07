@@ -1,6 +1,6 @@
 # Checklist xuất ZIP · Day 21 DMS · Nhóm g01
 
-Tiến độ ngày 07/12/2026. Có **13/14 ZIP nhãn** trong các thư mục làm việc. Còn thiếu **1 ZIP landmark c2 lượt after, do Ánh xuất**. Nhóm đã đo đồng thuận và đang chờ phân xử để chốt QC.
+Tiến độ ngày 07/12/2026. Đã có **14/14 ZIP nhãn** trong các thư mục làm việc. Nhóm đã kiểm tra đủ hai lượt trước/sau và đo đồng thuận. Quyết định QC và hồ sơ nộp còn chờ chốt.
 
 ## Phiên bản before · 6/6 ZIP
 
@@ -13,14 +13,14 @@ Các file làm việc nằm ở `exports/before/`.
 - [x] Việt · `day21-g01-state-g01-c3.zip` · 1 track video, 480 frame.
 - [x] Việt · `day21-g01-landmark-g01-c3.zip` · 4 ảnh, 200 điểm.
 
-## Phiên bản after · 5/6 ZIP
+## Phiên bản after · 6/6 ZIP
 
 Các file làm việc nằm ở `exports/after/`.
 
 - [x] Tâm · `day21-g01-state-g01-c1.zip` · 1 track video, 480 frame.
 - [x] Tâm · `day21-g01-landmark-g01-c1.zip` · 4 ảnh, 200 điểm.
 - [x] Ánh · `day21-g01-state-g01-c2.zip` · bản cấp task, nhận diện theo tên task trong XML và đã đặt đúng tên ở thư mục after.
-- [ ] **Ánh · `day21-g01-landmark-g01-c2.zip` · xuất từ task landmark c2 sau review. ZIP cần chứa nhãn của 4 ảnh, đủ 200 điểm.**
+- [x] Ánh · `day21-g01-landmark-g01-c2.zip` · nhận trong gói `Anh_c2_after_va_QC_for_Tam.zip`. Đủ 4 ảnh và 200 điểm.
 - [x] Việt · `day21-g01-state-g01-c3.zip` · 1 track video, 480 frame.
 - [x] Việt · `day21-g01-landmark-g01-c3.zip` · 4 ảnh, 200 điểm.
 
@@ -31,16 +31,11 @@ Các file làm việc nằm ở `exports/overlap/`.
 - [x] Việt · `day21-g01-state-g01-c1-r2.zip` · 1 track video, 480 frame.
 - [x] Việt · `day21-g01-landmark-g01-c1-r2.zip` · 3 ảnh tổng hợp, 150 điểm.
 
-## Cách xuất file còn thiếu
+## Xác minh bản landmark c2 after
 
 ZIP `day21-g01-landmark-g01-c2 (1).zip` đúng task và đủ 4 ảnh, 200 điểm. Metadata ghi bản này xuất lúc 20:07, sớm hơn bản before lúc 20:49 ngày 07/12/2026 giờ Việt Nam. Nhãn của cả bốn ảnh trùng trước đó. Bản này chưa được xếp vào after.
 
-ZIP mới tên `day21-g01-landmark-g01-c2_after.zip` trùng từng byte với bản `(1)`. Nhóm cần xác nhận bản ảnh sau review trước khi xếp vào after.
-
-1. Ánh lưu nhãn trên task `day21-g01-landmark-g01-c2`.
-2. Từ trang task, chọn **Actions → Export task dataset → CVAT for images 1.1**. Tắt **Save images** nếu có tùy chọn.
-3. Đặt tên file gửi là `day21-g01-landmark-g01-c2_after.zip` để phân biệt với các file đang có. Khi gom bài, đặt bản sao đã kiểm tra theo tên task tại `exports/after/day21-g01-landmark-g01-c2.zip`.
-4. Mở `annotations.xml` trong ZIP để rà đủ 4 mục `<image>`, gồm 3 ảnh tổng hợp và 1 ảnh LaPa. Mỗi ảnh có hộp mặt và 7 skeleton với đủ 50 điểm.
+ZIP ở gốc tên `day21-g01-landmark-g01-c2_after.zip` trùng bản `(1)`. Bản dùng trong lượt after là ZIP bên trong gói `Anh_c2_after_va_QC_for_Tam.zip`. Bản này được xuất lúc 23:38 giờ Việt Nam, đủ 4 ảnh và có sửa 4 cụm visibility.
 
 ## Các ZIP đã kiểm tra ngoài ba thư mục nộp
 
@@ -63,19 +58,21 @@ Lượt kiểm kê đầu đã mở **29 ZIP trong workspace** và **8 ZIP con**
 | Hạng mục | Trạng thái hiện tại |
 |---|---|
 | Before cả nhóm | 1.440 frame, 12 ảnh, 600 điểm. Có 2 lỗi group c1, 5 cờ review và 0 blocker. |
-| After hiện có | 1.440 frame và 8 ảnh. Hai lỗi group c1 đã hết. Còn 1 cờ sự kiện trong phần đã kiểm, thiếu 4 ảnh c2 để tổng kết lượt after. |
+| After cả nhóm | 1.440 frame, 12 ảnh, 600 điểm. Có 0 blocker, 0 lỗi và 3 cờ review, gồm 2 cờ visibility mắt c2 và 1 sự kiện chạm biên. |
 | Đồng thuận c1 | Đã so sánh 480 frame và 150 điểm trên 3 ảnh chung. Chưa có quyết định phân xử. |
-| Hồ sơ Ánh gửi | Phiếu QC có 12/54 dòng đã điền. JSON ghi Hold với 0 mẫu đã kiểm ở ba tầng. Báo cáo còn là bản nháp. |
-| Nộp bài | GitHub đã có phân công và nhật ký tiến độ. Chưa có bộ `submission/` hoặc tag `day21-submission`. |
+| Hồ sơ Ánh gửi | Nhật ký có đủ 7 mã cờ của lượt before hiện tại và 4 mã từ lượt khác. Phiếu QC có 13/54 dòng đã điền. JSON ghi Hold với 0 mẫu ở ba tầng. |
+| Nộp bài | Bộ `submission/` cục bộ đã gom đủ 14 ZIP, manifest và kết quả QC hiện có. Chưa gắn tag `day21-submission`. |
 
 - [x] Tâm · Chuẩn hóa và kiểm tra bộ before đủ 6 ZIP.
 - [x] Việt · Bàn giao đủ các ZIP c3 và c1-r2.
 - [x] Tâm · Sửa lỗi group c1, xuất c1 after và chạy đo đồng thuận.
-- [x] Tâm · Chuẩn bị bộ gom nháp gồm 13 ZIP và manifest gốc. Đã xác minh chạy lại trên các bản ZIP không chứa ID task/job.
-- [ ] Ánh · Review 4 cờ visibility của ảnh LaPa c2, lưu nhãn rồi xuất landmark c2 after.
-- [ ] Tâm · Chạy lại after khi đủ 6 ZIP, xác nhận đủ **3 clip, 12 ảnh**, rồi đối chiếu cờ trước/sau.
-- [ ] Ánh · Phân xử c1-r2 cùng nhóm, ghi ít nhất 3 cờ khác nhau đã xem kèm bằng chứng và quyết định vào `qc/review_log.csv`.
+- [x] Tâm · Gom 14 ZIP và manifest gốc vào `submission/`. Đã xác minh chạy lại trên các bản ZIP không chứa ID task/job.
+- [x] Ánh · Review 4 cờ visibility của ảnh LaPa c2, lưu nhãn rồi xuất landmark c2 after.
+- [x] Tâm · Chạy lại after đủ **3 clip, 12 ảnh**. Cùng phạm vi thì số cờ giảm từ 7 xuống 3.
+- [x] Tâm · Đối chiếu nhật ký với 7 cờ của lượt before. Có 4 cờ đã sửa, 2 cờ được reviewer xác nhận giữ nhãn và 1 cờ chưa phân xử.
+- [ ] Ánh, Tâm và Việt · Phân xử bất đồng c1 với c1-r2, gồm sự kiện chạm biên.
 - [ ] Ánh · Hoàn thiện phiếu QC, mẫu số và lỗi xác nhận ở từng tầng, `qc_summary.json` trước/sau và `report.md`.
-- [ ] Tâm · Gom bộ `submission/`, kiểm tra khả năng chạy lại, kiểm nội dung public trước khi commit và xác nhận tag `day21-submission` trỏ đúng commit.
+- [x] Tâm · Tái lập normalize, check và compare từ bộ `submission/`.
+- [ ] Nhóm · Bổ sung mã thành viên và xác nhận kênh bàn giao bộ ZIP có tọa độ theo quy định của repo trước khi chốt bài nộp.
 
 [Ghi chú bàn giao review](REVIEW_G01.md)

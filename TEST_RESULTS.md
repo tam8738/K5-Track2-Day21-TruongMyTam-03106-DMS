@@ -31,6 +31,21 @@ Bộ gom nháp có 13 ZIP. Đã kiểm tra khả năng chạy lại với manife
 
 ZIP landmark c2 mới đúng task và có đủ bốn ảnh. Tệp trùng với bản đã kiểm trước đó và đang chờ xác nhận review. Lượt kiểm lại đạt 84 test, bỏ qua 1 test live. Diễn tập offline đạt. [Ghi chú bàn giao review](REVIEW_G01.md)
 
+Kiểm gói QC c2 mới. ZIP landmark đủ 4 ảnh và 200 điểm, nhưng nhãn của bốn ảnh vẫn trùng bản before. Cả bốn cụm đang review có tổng 26 điểm `occluded` và `visibility_reason=none`. Nhật ký khớp 5 trong 7 cờ của lượt before hiện tại, còn thiếu hai cờ group đã xác minh của c1. Phiếu có 13/54 dòng điền. Tóm tắt vẫn là Hold với mẫu số 0 ở ba tầng. Lượt kiểm lại đạt 84 test, bỏ qua 1 test live. Diễn tập offline đạt.
+
+Gói c2 after tiếp theo có ZIP landmark xuất sau before. Hai cụm lông mày chuyển sang outside, hai cụm mắt giữ occluded, cả bốn cụm có lý do sunglasses. Đã gom đủ 14 ZIP và tái lập lượt after trên 1.440 frame, 12 ảnh và 600 điểm. Kết quả có 0 blocker, 0 lỗi, 3 cờ review. Nhật ký mới có đủ 7 ID của báo cáo before và 4 ID từ lượt khác. Tóm tắt quyết định vẫn thiếu mẫu số và kết quả riêng trước/sau. `pytest` đạt 84 test, bỏ qua 1 test live. Diễn tập offline đạt.
+
+## Xác minh hồ sơ g01 ngày 07/12/2026
+
+| Phần kiểm | Kết quả |
+|---|---|
+| Chuẩn hóa bộ ZIP dùng để gom bài | Đủ 14 ZIP annotations-only. Before và after cùng có 1.440 frame, 12 ảnh và 600 điểm. |
+| Check before / after | 7 / 3 cờ; cả hai lượt có 0 blocker. After có 0 cờ mức lỗi. |
+| Compare overlap | 480 frame, 3 ảnh chung, 150 điểm. |
+| QC | Hold ở cả hai lượt, chưa có mẫu đã xác nhận để tính tỷ lệ. |
+| `python -m pytest -q` | 84 passed, 1 skipped. |
+| `python -m dms_lab demo rehearse --mode offline` | PASS, lần chạy `20261207T164833Z-rehearse-offline`. |
+
 ## Kiểm lại sau khi sửa xác thực và rubric ngày 06/12/2026
 
 | Phần kiểm | Kết quả |
