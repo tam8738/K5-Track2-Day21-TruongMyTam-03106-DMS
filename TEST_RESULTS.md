@@ -46,6 +46,14 @@ Gói c2 after tiếp theo có ZIP landmark xuất sau before. Hai cụm lông m�
 | `python -m pytest -q` | 84 passed, 1 skipped. |
 | `python -m dms_lab demo rehearse --mode offline` | PASS, lần chạy `20261207T164833Z-rehearse-offline`. |
 
+## Phân xử c1 bằng dữ liệu nguồn ngày 07/12/2026
+
+Đã kiểm SHA-256 video c1 theo manifest, đối chiếu 480 frame, ba ảnh chung và năm ứng viên sự kiện. Tóm tắt QC cục bộ ghi 10/480 frame có lỗi trong năm trường đã kiểm, 0/8 lỗi landmark trên mẫu chọn và 0/4 ứng viên sự kiện sai ở cả before và after. Ca pending đã đối chiếu riêng. `pytest` đạt 84 test, bỏ qua 1 test. Diễn tập offline đạt ở lần chạy `20261207T165711Z-rehearse-offline`. [Kết quả phân xử](submission/qc/adjudication_c1.md)
+
+## Kiểm lại khi bàn giao cho Ánh ngày 08/12/2026
+
+`python -m pytest -q` đạt 84 test, bỏ qua 1 test. Diễn tập offline đạt, lần chạy `20261207T170036Z-rehearse-offline` (UTC). [Bàn giao phần việc còn lại](REVIEW_G01.md)
+
 ## Kiểm lại sau khi sửa xác thực và rubric ngày 06/12/2026
 
 | Phần kiểm | Kết quả |

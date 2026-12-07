@@ -10,6 +10,10 @@ Tài liệu lab quy định nhóm 4–6 người. Phương án dưới đây áp
 | Ánh | Gán chính video `g01-c2` và 4 ảnh landmark của c2 (3 ảnh tổng hợp, 1 ảnh LaPa). | Phân xử bất đồng c1 giữa Tâm và Việt. Tổng hợp nhật ký review, điền phiếu QC, ghi quyết định trước/sau và viết `report.md`. |
 | Việt | Gán chính video `g01-c3` và 4 ảnh landmark của c3 (3 ảnh tổng hợp, 1 ảnh LaPa). Gán độc lập video c1 và 3 ảnh tổng hợp đi kèm trên hai task đuôi `-r2`. | Giao 2 ZIP overlap, chạy `compare --intersect` cùng Tâm và chuyển số liệu đồng thuận cho Ánh đưa vào báo cáo. |
 
+## Bàn giao phần việc còn lại
+
+Ánh phụ trách chốt QC và hoàn thiện bộ nộp. Tâm hỗ trợ quyền truy cập CVAT c1 và chuyển bộ tệp cục bộ qua kênh được nhóm xác nhận. Việt cung cấp bằng chứng đối chiếu c1-r2 khi cần. [Danh sách việc Ánh tiếp nhận](REVIEW_G01.md)
+
 ## Thứ tự bàn giao
 
 1. **Gán độc lập.** Tâm làm bản chính c1 và Việt làm bản c1 `-r2` song song. Việt chỉ xem bản của Tâm sau khi đã lưu và xuất đủ hai ZIP overlap.

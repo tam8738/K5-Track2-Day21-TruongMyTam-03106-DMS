@@ -18,7 +18,7 @@ python -m dms_lab compare --ref submission/normalized --pred work/submission-ver
 python -m dms_lab qc --before submission/qc/qc_input_before.yaml --input submission/qc/qc_input_after.yaml --out submission/qc/qc_summary.json
 ```
 
-Hai đầu vào của lệnh `qc` ghi trạng thái chờ xác nhận. Kết quả và phần cần bổ sung được giải thích trong [báo cáo nhóm](report.md).
+Hai đầu vào của lệnh `qc` ghi mẫu c1 đã đối chiếu và trạng thái chờ xác nhận ở cấp nhóm. Kết quả và phần cần bổ sung được giải thích trong [báo cáo nhóm](report.md).
 
 ## Đóng góp
 

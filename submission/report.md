@@ -21,22 +21,22 @@ Hai lượt dùng cùng phạm vi đầu vào, gồm ba clip và 12 ảnh. Các 
 
 - **Group c1.** Hai ảnh từng có cụm landmark nằm ngoài group của box mặt. Bản sau có box và 7 cụm cùng group, đủ 50 điểm. Box của ảnh LaPa có `face_uid`, và hai cờ group đã hết.
 - **Kính râm c2.** Ánh đối chiếu ảnh LaPa. Hai cụm lông mày thiếu căn cứ ước lượng, nên mỗi cụm chuyển 5 điểm sang `outside`. Hai cụm mắt giữ 8 điểm `occluded` mỗi cụm vì Ánh xác nhận vẫn ước lượng được. Cả bốn cụm ghi `visibility_reason=sunglasses`. Hai cờ ngưỡng của cụm mắt vẫn xuất hiện vì không có điểm `visible`, và Ánh ghi quyết định giữ nhãn.
-- **Sự kiện chạm biên c1.** Đoạn `eyes_closed` từ frame 468 đến 479 có 12 frame và kết thúc ở biên clip. Nhóm giữ `pending` để reviewer phân xử vì đoạn quan sát được ngắn hơn ngưỡng 16 frame ở 30 fps.
+- **Sự kiện chạm biên c1.** Đoạn `eyes_closed` từ frame 468 đến 479 có 12 frame và kết thúc ở biên clip. Đối chiếu video xác nhận nhãn `pending` đúng vì clip kết thúc khi cả hai mắt đang nhắm, và đoạn quan sát được ngắn hơn ngưỡng 16 frame ở 30 fps.
 
-Nhật ký đối chiếu khớp cả 7 mã cờ của bản before, với 4 dòng `fixed`, 2 dòng `false_positive` và 1 dòng `unresolved`. Phiếu QC giữ 13 trong 54 dòng đã điền từ gói bàn giao, gồm 12 `pass` và 1 `n/a`.
+Nhật ký đối chiếu khớp cả 7 mã cờ của bản before, với 4 dòng `fixed` và 3 dòng `false_positive`. Phiếu QC có 19 trong 54 dòng đã điền, gồm 17 `pass`, 1 `fail` và 1 `n/a`.
 
 ## Đồng thuận c1 và bản gán độc lập
 
 Đã so sánh 480 frame và 150 điểm trên 3 ảnh chung. Thuộc tính `eye` đồng thuận 77,1% trên 471 frame có nhãn quan sát được ở bản dùng để đối chiếu. Landmark có 89/150 điểm trong dung sai, với NME 2,16%. Công cụ ghi nhận 0 cặp sự kiện khớp theo ngưỡng so sánh và 2 sự kiện chưa ghép ở mỗi bản.
 
-Ánh cần đối chiếu các đoạn lệch với clip nguồn và quy tắc thời lượng, ghi quyết định cho từng bất đồng dùng trong mẫu QC. Lượt phân xử chưa có xác nhận trong gói bàn giao.
+Đối chiếu clip nguồn xác nhận hai khoảng nhắm mắt của bản chính và bác bỏ hai sự kiện do bản r2 gán. Đã ghi các thay đổi state cho 10 frame và kết quả đối chiếu ba ảnh chung. Ánh chưa xác nhận lượt phân xử này. [Quyết định theo từng ca](qc/adjudication_c1.md)
 
 ## Quyết định QC · Hold
 
 | Tầng QC | Mẫu số và lỗi đã xác nhận before | Mẫu số và lỗi đã xác nhận after |
 |---|---|---|
-| Frame trạng thái | Chưa xác nhận | Chưa xác nhận |
-| Điểm landmark | Chưa xác nhận | Chưa xác nhận |
-| Sự kiện | Chưa xác nhận | Chưa xác nhận |
+| Frame trạng thái c1, 5 trường | 10 lỗi / 480 frame | 10 lỗi / 480 frame |
+| Điểm landmark trên ba ảnh c1 | 0 lỗi / 8 điểm mẫu | 0 lỗi / 8 điểm mẫu |
+| Ứng viên event c1 | 0 lỗi / 4 ứng viên | 0 lỗi / 4 ứng viên |
 
-Tệp JSON ghi `n=0` và `rate=null` cho cả ba tầng vì chưa có mẫu được xác nhận sau phân xử. Trạng thái Hold áp dụng cho cả before và after. [Tóm tắt QC](qc/qc_summary.json)
+Tệp JSON ghi số liệu của mẫu c1 đã đối chiếu. Giữ Hold ở cả hai lượt trong khi Ánh xác nhận và nhóm hoàn tất phạm vi QC. Các thay đổi state đã ghi chưa được áp dụng vào bản xuất after. [Tóm tắt QC](qc/qc_summary.json)

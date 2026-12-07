@@ -2,48 +2,46 @@
   "before": {
     "decision": "Hold",
     "reasons": [
-      "no adjudicated reference / gold for the sample",
-      "a layer has no checked sample (cannot compute rate)"
+      "no adjudicated reference / gold for the sample"
     ],
     "rates": {
       "A_state_frames": {
-        "n": 0,
-        "confirmed_errors": 0,
-        "rate": null
+        "n": 480,
+        "confirmed_errors": 10,
+        "rate": 0.020833333333333332
       },
       "A_landmark_points": {
-        "n": 0,
+        "n": 8,
         "confirmed_errors": 0,
-        "rate": null
+        "rate": 0.0
       },
       "B_events": {
-        "n": 0,
+        "n": 4,
         "confirmed_errors": 0,
-        "rate": null
+        "rate": 0.0
       }
     }
   },
   "after": {
     "decision": "Hold",
     "reasons": [
-      "no adjudicated reference / gold for the sample",
-      "a layer has no checked sample (cannot compute rate)"
+      "no adjudicated reference / gold for the sample"
     ],
     "rates": {
       "A_state_frames": {
-        "n": 0,
-        "confirmed_errors": 0,
-        "rate": null
+        "n": 480,
+        "confirmed_errors": 10,
+        "rate": 0.020833333333333332
       },
       "A_landmark_points": {
-        "n": 0,
+        "n": 8,
         "confirmed_errors": 0,
-        "rate": null
+        "rate": 0.0
       },
       "B_events": {
-        "n": 0,
+        "n": 4,
         "confirmed_errors": 0,
-        "rate": null
+        "rate": 0.0
       }
     }
   }

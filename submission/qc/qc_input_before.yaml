@@ -2,17 +2,17 @@
   "layers": [
     {
       "name": "A_state_frames",
-      "sample_n": 0,
-      "confirmed_errors": 0
+      "sample_n": 480,
+      "confirmed_errors": 10
     },
     {
       "name": "A_landmark_points",
-      "sample_n": 0,
+      "sample_n": 8,
       "confirmed_errors": 0
     },
     {
       "name": "B_events",
-      "sample_n": 0,
+      "sample_n": 4,
       "confirmed_errors": 0
     }
   ],

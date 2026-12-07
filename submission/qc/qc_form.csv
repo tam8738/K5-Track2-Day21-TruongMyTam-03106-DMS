@@ -1,18 +1,18 @@
 layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
 A,A1,g01-c1,g01-c1/after,pass,,"states.csv có 480 frame. Lượt check không có cờ enum, thiếu trường hoặc nhiều tài xế.",Codex (kiểm tra tệp),2026-12-07,68483fe04394
-A,A2,g01-c1,,,,,,,68483fe04394
+A,A2,g01-c1,g01-c1/adjudication/A2,fail,,"Mắt trái 140–143 phải là closed, hai mắt 277 phải là half. Đã rà clip c1 từ 0 đến 479.",Codex (đối chiếu nguồn),2026-12-07,68483fe04394
 A,A3,g01-c1,,,,,,,68483fe04394
 A,A4,g01-c1,g01-c1/after,pass,,manifest/clips.csv ghi modality=synthetic_rgb.,Codex (kiểm tra tệp),2026-12-07,68483fe04394
 A,A5,g01-c1,g01-c1/after,pass,,qc/after/issues.csv không có cờ REVIEW_FLAG hoặc UNKNOWN_NO_REASON.,Codex (kiểm tra tệp),2026-12-07,68483fe04394
 A,A6,g01-c1,,,,,,,68483fe04394
-A,A7,g01-c1,,,,,,,68483fe04394
+A,A7,g01-c1,g01-c1/adjudication/A7,pass,,Đạt dung sai trên mẫu 8 điểm c1 gồm tâm mí nhắm và tâm viền môi trong. Phạm vi mẫu ghi tại adjudication_c1.md.,Codex (đối chiếu nguồn),2026-12-07,68483fe04394
 A,A8,g01-c1,,,,,,,68483fe04394
 B,B1,g01-c1,g01-c1/after,pass,,events.csv có 3 khoảng sự kiện trong phạm vi clip.,Codex (kiểm tra tệp),2026-12-07,68483fe04394
-B,B2,g01-c1,,,,,,,68483fe04394
-B,B3,g01-c1,,,,,,,68483fe04394
-B,B4,g01-c1,,,,,,,68483fe04394
+B,B2,g01-c1,g01-c1/adjudication/B2,pass,,"Hai eyes_closed 18–33, 278–293 đều đủ 16 frame. Đoạn 468–479 đúng partial_event.",Codex (đối chiếu nguồn),2026-12-07,68483fe04394
+B,B3,g01-c1,g01-c1/adjudication/B3,pass,,"Đã đối chiếu biên c1 tại 17/18, 33/34, 277/278 và 293/294 theo trạng thái mắt.",Codex (đối chiếu nguồn),2026-12-07,68483fe04394
+B,B4,g01-c1,g01-c1/adjudication/B4,pass,,Đã đối chiếu 4 ứng viên từ c1 và c1-r2. Bản chính có đúng 2 sự kiện xác nhận và không có ứng viên thừa.,Codex (đối chiếu nguồn),2026-12-07,68483fe04394
 B,B5,g01-c1,,,,,,,68483fe04394
-B,B6,g01-c1,,,,,,,68483fe04394
+B,B6,g01-c1,g01-c1/adjudication/B6,pass,EVENT_DURATION-af1e991e14,Đoạn c1 468–479 đúng pending và không tính dương tính.,Codex (đối chiếu nguồn),2026-12-07,68483fe04394
 B,B7,g01-c1,,,,,,,68483fe04394
 A,A6,g01-c1r,,,,,,,68483fe04394
 A,A7,g01-c1r,,,,,,,68483fe04394

@@ -59,8 +59,8 @@ Lượt kiểm kê đầu đã mở **29 ZIP trong workspace** và **8 ZIP con**
 |---|---|
 | Before cả nhóm | 1.440 frame, 12 ảnh, 600 điểm. Có 2 lỗi group c1, 5 cờ review và 0 blocker. |
 | After cả nhóm | 1.440 frame, 12 ảnh, 600 điểm. Có 0 blocker, 0 lỗi và 3 cờ review, gồm 2 cờ visibility mắt c2 và 1 sự kiện chạm biên. |
-| Đồng thuận c1 | Đã so sánh 480 frame và 150 điểm trên 3 ảnh chung. Chưa có quyết định phân xử. |
-| Hồ sơ Ánh gửi | Nhật ký có đủ 7 mã cờ của lượt before hiện tại và 4 mã từ lượt khác. Phiếu QC có 13/54 dòng đã điền. JSON ghi Hold với 0 mẫu ở ba tầng. |
+| Đồng thuận c1 | Đã so sánh 480 frame và 150 điểm trên 3 ảnh chung. Đã có bảng phân xử dựa trên video và ba ảnh chung. Chờ Ánh xác nhận. |
+| Hồ sơ Ánh gửi | Nhật ký dùng đúng 7 mã cờ của lượt before. Phiếu QC có 19/54 dòng đã điền. JSON ghi Hold và số liệu mẫu c1 ở ba tầng. |
 | Nộp bài | Bộ `submission/` cục bộ đã gom đủ 14 ZIP, manifest và kết quả QC hiện có. Chưa gắn tag `day21-submission`. |
 
 - [x] Tâm · Chuẩn hóa và kiểm tra bộ before đủ 6 ZIP.
@@ -69,10 +69,11 @@ Lượt kiểm kê đầu đã mở **29 ZIP trong workspace** và **8 ZIP con**
 - [x] Tâm · Gom 14 ZIP và manifest gốc vào `submission/`. Đã xác minh chạy lại trên các bản ZIP không chứa ID task/job.
 - [x] Ánh · Review 4 cờ visibility của ảnh LaPa c2, lưu nhãn rồi xuất landmark c2 after.
 - [x] Tâm · Chạy lại after đủ **3 clip, 12 ảnh**. Cùng phạm vi thì số cờ giảm từ 7 xuống 3.
-- [x] Tâm · Đối chiếu nhật ký với 7 cờ của lượt before. Có 4 cờ đã sửa, 2 cờ được reviewer xác nhận giữ nhãn và 1 cờ chưa phân xử.
-- [ ] Ánh, Tâm và Việt · Phân xử bất đồng c1 với c1-r2, gồm sự kiện chạm biên.
+- [x] Tâm · Đối chiếu nhật ký với 7 cờ của lượt before. Có 4 cờ đã sửa và 3 cờ đã đối chiếu, quyết định giữ nhãn.
+- [x] Đối chiếu c1 với c1-r2 và ghi kết quả phân xử theo dữ liệu nguồn.
+- [ ] Ánh · Xác nhận kết quả, cập nhật 10 frame state c1 và xuất lại lượt after. Phối hợp với Tâm nếu cần quyền CVAT.
 - [ ] Ánh · Hoàn thiện phiếu QC, mẫu số và lỗi xác nhận ở từng tầng, `qc_summary.json` trước/sau và `report.md`.
 - [x] Tâm · Tái lập normalize, check và compare từ bộ `submission/`.
-- [ ] Nhóm · Bổ sung mã thành viên và xác nhận kênh bàn giao bộ ZIP có tọa độ theo quy định của repo trước khi chốt bài nộp.
+- [ ] Ánh · Bổ sung mã thành viên, xác nhận kênh bàn giao bộ ZIP có tọa độ theo quy định của repo và chuyển hồ sơ cho người có quyền nộp LMS.
 
 [Ghi chú bàn giao review](REVIEW_G01.md)
