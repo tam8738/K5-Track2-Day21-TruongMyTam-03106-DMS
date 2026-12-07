@@ -2,6 +2,21 @@
 
 Machine: macOS 26 (Darwin 25.5, Apple Silicon). CVAT Community 2.75.1 (Docker, localhost:8080). No GPU.
 
+## Tiến độ kiểm tra nhóm g01 ngày 07/12/2026
+
+Windows PowerShell, Python 3.14.7, FFmpeg 9.1, CVAT cục bộ 2.81.0, `dms_lab` 1.1.0.
+
+| Phần kiểm | Kết quả đã xác minh |
+|---|---|
+| Chuẩn bị gói g01 | Ba clip đều có 480 frame CFR. Preflight offline đạt 24 kiểm tra, 0 lỗi và 0 cảnh báo. |
+| Kết nối CVAT | Preflight có xác thực đạt 29 kiểm tra, 0 lỗi và 1 cảnh báo vì phiên bản CVAT khác bản đã thử của lab. |
+| Kiểm riêng c1 | Bản đọc từ CVAT có 480 frame và 4 ảnh landmark, mỗi ảnh đủ 50 điểm. Kiểm tra cục bộ ghi nhận hai cờ group và một cờ sự kiện chạm biên clip để review. |
+| Tiếp nhận c2 | Bản landmark lượt trước có 4 ảnh và 200 điểm, với 4 cờ cần review trên ảnh LaPa. Bản state cần xuất lại ở định dạng `CVAT for video 1.1`. |
+| Tiếp nhận c3 | Hai ZIP chỉ chứa nhãn đủ 480 frame và 4 ảnh. Kiểm tra riêng c3 có 0 cờ. Đang chờ xác nhận lượt. |
+| Kiểm tra bộ công cụ | `python -X utf8 -m pytest -q` đạt 84 test, bỏ qua 1 test live. Diễn tập offline đạt với dữ liệu mẫu tổng hợp. |
+
+Đang thu thập các ZIP còn thiếu và chờ phân xử để tính đồng thuận, chốt QC và đóng gói bài nộp.
+
 ## Kiểm lại sau khi sửa xác thực và rubric ngày 06/12/2026
 
 | Phần kiểm | Kết quả |
