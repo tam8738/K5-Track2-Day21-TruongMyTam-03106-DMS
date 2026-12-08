@@ -5,53 +5,30 @@
 | Phạm vi và kết quả | Before | After |
 |---|---:|---:|
 | ZIP state và landmark | 6 | 6 |
-| Frame trạng thái trong bảng chuẩn hóa | 1.440 | 1.440 |
-| Ảnh landmark | 12 | 12 |
-| Điểm landmark | 600 | 600 |
-| Khoảng sự kiện được ghi | 4 | 4 |
+| Frame trạng thái | 1.440 | 1.440 |
+| Ảnh landmark / điểm | 12 / 600 | 12 / 600 |
+| Khoảng sự kiện, gồm cả pending | 4 | 4 |
 | Dòng trong bảng unknown | 16 | 11 |
-| Blocker | 0 | 0 |
-| Cờ mức lỗi cấu trúc | 2 | 0 |
-| Cờ cần review | 5 | 3 |
-| Tổng cờ tự động | 7 | 3 |
+| Blocker / cờ mức lỗi / cờ review | 0 / 2 / 5 | 0 / 0 / 3 |
 
-Hai lượt dùng cùng phạm vi đầu vào, gồm ba clip và 12 ảnh. Các con số đếm cờ của công cụ. Tỷ lệ lỗi QC cần mẫu đã đối chiếu và lỗi được xác nhận trên chính mẫu đó.
+Đã chuẩn hóa thêm hai ZIP overlap của c1. Nhật ký xử lý cả 7 cờ before, gồm 4 dòng `fixed` và 3 dòng `false_positive` đã có quyết định. Phiếu QC có 40 mục đạt, 5 mục không áp dụng và 9 mục ngoài phạm vi mẫu.
 
-## Các ca đã review
+## Ca khó và cách phân xử
 
-- **Group c1.** Hai ảnh từng có cụm landmark nằm ngoài group của box mặt. Bản sau có box và 7 cụm cùng group, đủ 50 điểm. Box của ảnh LaPa có `face_uid`, và hai cờ group đã hết.
-- **Kính râm c2.** Ánh đối chiếu ảnh LaPa. Hai cụm lông mày thiếu căn cứ ước lượng, nên mỗi cụm chuyển 5 điểm sang `outside`. Hai cụm mắt giữ 8 điểm `occluded` mỗi cụm vì Ánh xác nhận vẫn ước lượng được. Cả bốn cụm ghi `visibility_reason=sunglasses`. Hai cờ ngưỡng của cụm mắt vẫn xuất hiện vì không có điểm `visible`, và Ánh ghi quyết định giữ nhãn.
-- **Sự kiện chạm biên c1.** Đoạn `eyes_closed` từ frame 468 đến 479 có 12 frame và kết thúc ở biên clip. Đối chiếu video xác nhận nhãn `pending` đúng vì clip kết thúc khi cả hai mắt đang nhắm, và đoạn quan sát được ngắn hơn ngưỡng 16 frame ở 30 fps.
+- **c1.** Hai ảnh đã sửa group để box và 7 cụm cùng group. Qua đối chiếu video, đã sửa 10 frame state và giữ hai khoảng nhắm mắt 18–33, 278–293. Đoạn 468–479 kết thúc tại biên clip, giữ `pending` theo guideline. [Bảng phân xử c1](qc/adjudication_c1.md)
+- **c2.** Hai lượt cùng đánh dấu đúng 8 frame outside (118–125). Trên ảnh c2r, Ánh xác nhận hai cụm lông mày thiếu căn cứ ước lượng nên chuyển 10 điểm sang `outside`. Hai cụm mắt giữ 16 điểm `occluded`. Cả 26 điểm đã có lý do `sunglasses`. Hai cờ ngưỡng visibility còn lại đã có quyết định giữ nhãn.
+- **c3.** Đã sửa hai mắt nhắm ở 15–29 (15 frame, dưới ngưỡng sự kiện), hai đoạn khẩu trang 70–99 và 349–381, tay che mắt trái ảnh 164–177 và kính râm che hai mắt 217–246. Sự kiện ngáp chuyển từ 315–344 về 282–311 (30 frame). Đọc lại đủ 480 frame từ ZIP CVAT, xác nhận 188 frame đổi nhãn và giữ nguyên các hộp. Trên bản đóng gói landmark after, đã sửa mã mặt của ảnh c3r thành `g01-c3r-drv` và giữ nguyên các điểm.
 
-Nhật ký đối chiếu khớp cả 7 mã cờ của bản before, với 4 dòng `fixed` và 3 dòng `false_positive`. Phiếu QC có 23 trong 54 dòng đã điền, gồm 18 `pass`, 4 `fail` và 1 `n/a`.
+## Đồng thuận độc lập c1
 
-## Kiểm tra chéo video c2 và c3 ngày 08/12/2026
+`compare --intersect` kiểm 480 frame và 150 điểm trên ba ảnh chung. Trường `eye` đồng thuận 76,9% trên 472 frame có nhãn tham chiếu quan sát được. Landmark có 89/150 điểm trong dung sai, NME 2,16%. Hai bản không có cặp sự kiện khớp. Đối chiếu nguồn giữ hai sự kiện của c1 và bác hai sự kiện của c1-r2. Ca chạm biên được phân xử riêng.
 
-C2 có đủ 480 dòng trạng thái. Video xác nhận mặt tài xế ra khỏi khung trong các frame 118–125, nên nhãn `outside` ở tám frame này đúng.
+## Quyết định QC trên mẫu đã kiểm
 
-Bản before và after của c3 có cùng các sai lệch dưới đây so với video nguồn.
+| Tầng | Before | After | Phạm vi mẫu |
+|---|---:|---:|---|
+| Frame trạng thái | 198/676 (29,3%) | 0/676 (0%) | 480 frame c1 trên 5 trường, 8 frame outside c2 và 188 frame c3 ở các khoảng chênh lệch đã đối chiếu. Mỗi frame sai tính một lần. |
+| Điểm landmark | 26/34 (76,5%) | 0/34 (0%) | 8 điểm c1 kiểm vị trí và 26 điểm c2r kiểm visibility, lý do che khuất. |
+| Ứng viên sự kiện | 2/6 (33,3%) | 0/6 (0%) | Bốn ứng viên c1 và hai khoảng ngáp c3. Lỗi before là bỏ sót một khoảng và gán thừa một khoảng. Ca pending được ghi riêng. |
 
-| Ca | Nhãn hiện tại | Kết quả kiểm tra nguồn |
-|---|---|---|
-| Ngáp | `mouth=yawn` và sự kiện 315–344 | Miệng khép ở 315–344. Đoạn ngáp quan sát được là 282–311, đúng 30 frame. |
-| Nhắm mắt ngắn | `eye=open` ở 15–29 | Cả hai mắt nhắm trong 15 frame. Cần sửa state, vẫn dưới ngưỡng sự kiện. |
-| Khẩu trang | Miệng `occluded` ở 90–119 và 360–389 | Khẩu trang che miệng ở 70–99 và 349–381. |
-| Tay và kính râm | Mắt được đánh dấu che ở 170–179 và 240–269 | Tay che mắt trái ảnh ở 164–177. Kính râm che hai mắt ở 217–246. |
-
-Lượt check tự động kiểm tra theo nhãn đã xuất. Các sai lệch trên được phát hiện qua đối chiếu video và đã ghi vào phiếu QC. Số liệu mẫu c1 bên dưới vẫn tính riêng.
-
-## Đồng thuận c1 và bản gán độc lập
-
-Đã so sánh 480 frame và 150 điểm trên 3 ảnh chung. Thuộc tính `eye` đồng thuận 76,9% trên 472 frame có nhãn quan sát được ở bản dùng để đối chiếu. Landmark có 89/150 điểm trong dung sai, với NME 2,16%. Công cụ ghi nhận 0 cặp sự kiện khớp theo ngưỡng so sánh và 2 sự kiện chưa ghép ở mỗi bản.
-
-Đối chiếu clip nguồn xác nhận hai khoảng nhắm mắt của bản chính và bác bỏ hai sự kiện do bản r2 gán. Đã ghi các thay đổi state cho 10 frame và kết quả đối chiếu ba ảnh chung. Codex đã xác nhận bản CVAT trùng bản xuất c1 after và chạy lại kiểm tra ngày 08/12/2026. [Quyết định theo từng ca](qc/adjudication_c1.md)
-
-## Quyết định QC · Hold
-
-| Tầng QC | Mẫu số và lỗi đã xác nhận before | Mẫu số và lỗi đã xác nhận after |
-|---|---|---|
-| Frame trạng thái c1, 5 trường | 10 lỗi / 480 frame | 0 lỗi / 480 frame |
-| Điểm landmark trên ba ảnh c1 | 0 lỗi / 8 điểm mẫu | 0 lỗi / 8 điểm mẫu |
-| Ứng viên event c1 | 0 lỗi / 4 ứng viên | 0 lỗi / 4 ứng viên |
-
-Tệp JSON ghi số liệu của mẫu c1 đã đối chiếu. Mẫu c1 đã có kết quả phân xử xác nhận. Giữ Hold ở cả hai lượt cho đến khi hoàn tất QC của nhóm. Đã sửa 10 frame state trên CVAT, đọc lại 480 frame và thay bản ZIP state c1 after bằng bản xuất mới. [Tóm tắt QC](qc/qc_summary.json)
+**Before: Rework (batch). After: Release trên mẫu đã phân xử.** Các tỷ lệ phản ánh mẫu chọn ưu tiên ca khó. Vị trí những điểm ngoài mẫu, trong đó có vị trí điểm c3r, chưa được kiểm riêng. [Quyết định QC](qc/qc_summary.json)

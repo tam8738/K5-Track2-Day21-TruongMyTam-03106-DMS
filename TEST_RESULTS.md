@@ -2,6 +2,33 @@
 
 Machine: macOS 26 (Darwin 25.5, Apple Silicon). CVAT Community 2.75.1 (Docker, localhost:8080). No GPU.
 
+## Đồng bộ và kiểm tra dự án ngày 08/12/2026
+
+`git pull --ff-only` báo đã cập nhật. `main` và `origin/main` cùng ở `14c4ee9`. Các lệnh kiểm tra dùng Python 3.14.7, `ffmpeg` và `ffprobe` từ `.venv` trên Windows PowerShell.
+
+| Hạng mục | Kết quả |
+|---|---|
+| `python -m dms_lab preflight --cvat off` | 24 kiểm tra, 0 lỗi, 0 cảnh báo. |
+| `python -m pytest -q` | 84 đạt, 1 test CVAT live được bỏ qua. |
+| `python -m dms_lab demo rehearse --mode offline` | Đạt trên dữ liệu mẫu tổng hợp, lần chạy `20261208T030637Z-rehearse-offline` (UTC). |
+| Demo CVAT live | Chưa chạy trong lượt này. |
+
+Bộ g01 cục bộ có đủ 14 ZIP. Báo cáo QC hiện có 7 cờ before và 3 cờ after, cả hai lượt có 0 blocker và quyết định vẫn là **Hold**. Theo hồ sơ bàn giao, c1 đã xác minh. Việt còn sửa và xuất lại state c3 after. Ánh chờ bản xuất đó để chạy lại kiểm tra, xác nhận mẫu QC trước/sau và hoàn thiện hồ sơ nộp. [Bàn giao g01](REVIEW_G01.md)
+
+## Sửa và xuất lại state c3 trên CVAT ngày 08/12/2026
+
+Đã xuất bản sao nhãn từ CVAT trên máy Việt và xác nhận nội dung trùng ZIP after cũ trên 480 frame. Lượt nhập đầu bỏ các thay đổi ở frame nội suy. Đã thêm 12 keyframe tại biên đổi nhãn, nhập lại và xuất ZIP chỉ chứa `annotations.xml` theo định dạng `CVAT for video 1.1`. Đối chiếu bản xuất cuối xác nhận đủ 480 frame, đúng 188 frame đổi thuộc tính và giữ nguyên các hộp gán nhãn. Sự kiện ngáp ở frame 282–311. Khi ghép bản xuất cuối vào bản sao bộ after, `normalize` kiểm đủ 1.440 frame, 12 ảnh và 600 điểm. `check` có 0 blocker, 0 lỗi và 3 cờ review ở c1/c2.
+
+Preflight offline đạt 24/24, `pytest` đạt 84 test và bỏ qua 1 test live, diễn tập offline đạt ở lần chạy `20261208T032708Z-rehearse-offline` (UTC).
+
+## Hoàn thiện bộ QC và hồ sơ nộp g01 ngày 08/12/2026
+
+Đã kiểm tra gói cục bộ có 14 ZIP chỉ chứa nhãn, gồm bản state c3 xuất cuối từ CVAT. Đã sửa riêng mã mặt c3r trong bản đóng gói, giữ nguyên tọa độ. Cả hai lượt có 1.440 frame, 12 ảnh, 600 điểm, 0 blocker và lần lượt 7 rồi 3 cờ. `compare --intersect` chạy trên 480 frame và 150 điểm chung. QC trên mẫu đã phân xử chuyển từ Rework (batch) sang Release. Sau sửa có 0/676 lỗi frame state, 0/34 lỗi điểm mẫu và 0/6 lỗi ứng viên sự kiện.
+
+Preflight offline đạt 24/24, `pytest` đạt 84 test và bỏ qua 1 test live. Diễn tập offline đạt ở lần chạy `20261208T034839Z-rehearse-offline` (UTC). Gói cục bộ đã kiểm 37 tệp, gồm README với ba mã thành viên, kết quả QC và báo cáo. Chưa tạo tag hay nộp LMS.
+
+Kiểm lại trước khi đưa tài liệu tổng hợp lên GitHub. Preflight 24/24, `pytest` 84 đạt và 1 bỏ qua, diễn tập offline đạt ở lần chạy `20261208T035750Z-rehearse-offline` (UTC). Chạy lại `qc` từ hai YAML cho cùng quyết định và tỷ lệ.
+
 ## Tiến độ kiểm tra nhóm g01 ngày 07/12/2026
 
 Windows PowerShell, Python 3.14.7, FFmpeg 9.1, CVAT cục bộ 2.81.0, `dms_lab` 1.1.0.

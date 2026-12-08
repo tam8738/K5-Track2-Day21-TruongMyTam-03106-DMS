@@ -18,11 +18,11 @@ python -m dms_lab compare --ref submission/normalized --pred work/submission-ver
 python -m dms_lab qc --before submission/qc/qc_input_before.yaml --input submission/qc/qc_input_after.yaml --out submission/qc/qc_summary.json
 ```
 
-Hai đầu vào của lệnh `qc` ghi mẫu c1 đã đối chiếu và trạng thái chờ xác nhận ở cấp nhóm. Kết quả và phần cần bổ sung được giải thích trong [báo cáo nhóm](report.md).
+Hai đầu vào của lệnh `qc` ghi mẫu đã phân xử ở ba tầng, với cùng mẫu số trước và sau. Xem phạm vi mẫu và quyết định trong [báo cáo nhóm](report.md).
 
 ## Đóng góp
 
-Nhóm cần bổ sung mã thành viên được phân đầu buổi.
+Mã thành viên có trong bộ bàn giao cục bộ.
 
 | Thành viên | Đóng góp |
 |---|---|

@@ -23,3 +23,8 @@ Appended by `python -m dms_lab demo rehearse`. One line per run.
 | 2026-12-05 22:53 UTC | offline | PASS | 0s | offline_before_flags=ok, offline_after_flags=ok, D08_offline=ok | 20261205T225304Z-rehearse-offline |
 | 2026-12-05 23:34 UTC | offline | PASS | 0s | offline_before_flags=ok, offline_after_flags=ok, D08_offline=ok | 20261205T233407Z-rehearse-offline |
 | 2026-12-05 23:52 UTC | offline | PASS | 0s | offline_before_flags=ok, offline_after_flags=ok, D08_offline=ok | 20261205T235210Z-rehearse-offline |
+| 2026-12-08 03:05 UTC | offline | PASS | 1s | offline_before_flags=ok, offline_after_flags=ok, D08_offline=ok | 20261208T030546Z-rehearse-offline |
+| 2026-12-08 03:06 UTC | offline | PASS | 0s | offline_before_flags=ok, offline_after_flags=ok, D08_offline=ok | 20261208T030637Z-rehearse-offline |
+| 2026-12-08 03:27 UTC | offline | PASS | 0s | offline_before_flags=ok, offline_after_flags=ok, D08_offline=ok | 20261208T032708Z-rehearse-offline |
+| 2026-12-08 03:48 UTC | offline | PASS | 0s | offline_before_flags=ok, offline_after_flags=ok, D08_offline=ok | 20261208T034839Z-rehearse-offline |
+| 2026-12-08 03:57 UTC | offline | PASS | 0s | offline_before_flags=ok, offline_after_flags=ok, D08_offline=ok | 20261208T035750Z-rehearse-offline |

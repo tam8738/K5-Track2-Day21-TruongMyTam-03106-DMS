@@ -1,22 +1,18 @@
-{
-  "layers": [
-    {
-      "name": "A_state_frames",
-      "sample_n": 480,
-      "confirmed_errors": 10
-    },
-    {
-      "name": "A_landmark_points",
-      "sample_n": 8,
-      "confirmed_errors": 0
-    },
-    {
-      "name": "B_events",
-      "sample_n": 4,
-      "confirmed_errors": 0
-    }
-  ],
-  "reference_ok": true,
-  "coverage_ok": true,
-  "review_complete": false
-}
+layers:
+- name: A_state_frames
+  sample_n: 676
+  confirmed_errors: 198
+- name: A_landmark_points
+  sample_n: 34
+  confirmed_errors: 26
+- name: B_events
+  sample_n: 6
+  confirmed_errors: 2
+permission_ok: true
+reference_ok: true
+guideline_ok: true
+coverage_ok: true
+review_complete: true
+notes:
+- Quyết định áp dụng cho mẫu QC đã phân xử và sử dụng cục bộ trong lab.
+- Landmark gồm 8 điểm kiểm vị trí c1 và 26 điểm kiểm visibility/lý do c2r.

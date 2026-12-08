@@ -46,4 +46,4 @@ Chấm dung sai ±5 px theo từng trục trên **8 điểm được chọn từ
 
 Kết quả state after đã tính lại từ bản xuất CVAT mới. Mẫu landmark và ứng viên event có cùng kết quả trước/sau. Giữ `c1-r2` làm bản gán độc lập đã bàn giao.
 
-Chi tiết từng frame, điểm mẫu và event lưu cục bộ trong `work/submission-verify/adjudication/` ở ba tệp `state_decisions.csv`, `landmark_sample.csv` và `event_decisions.csv`. Mẫu c1 đã được xác nhận. Quyết định QC nhóm vẫn Hold vì phần kiểm chất lượng nhãn cho cả nhóm còn dang dở. Bộ `submission/` cục bộ đã dùng ZIP state c1 after mới.
+Chi tiết từng frame, điểm mẫu và event lưu cục bộ trong `work/submission-verify/adjudication/` ở ba tệp `state_decisions.csv`, `landmark_sample.csv` và `event_decisions.csv`. Mẫu c1 đã được xác nhận và đưa vào quyết định QC cùng mẫu c2 và c3. Bộ `submission/` cục bộ dùng ZIP state c1 after mới. [Kết quả QC nhóm](../report.md)
